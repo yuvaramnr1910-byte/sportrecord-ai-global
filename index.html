@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportRecord AI · All Sports & Countries (2026)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">🏆 SPORTRECORD AI · GLOBAL 2026 EDITION</div>
+    <h1>Know the record. <span class="highlight">Beat your best.</span></h1>
+    <p class="muted">Select Boy or Girl, your Country, Competition Level, and any Sport to view World, National, State & School records.</p>
+
+    <section class="card" id="genderStep">
+      <p class="brand">STEP 1 OF 4</p>
+      <h2>Are you a Boy or Girl?</h2>
+      <div class="choices">
+        <button class="choice" onclick="chooseGender('men')">👦<br><b>Boy</b></button>
+        <button class="choice" onclick="chooseGender('women')">👧<br><b>Girl</b></button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="countryStep">
+      <p class="brand">STEP 2 OF 4</p>
+      <h2>Select your Country</h2>
+      <div class="field">
+        <label for="country">Choose Country / Global View</label>
+        <select id="country">
+          <option value="World">🌍 World (All Countries Comparison)</option>
+          <option value="India" selected>🇮🇳 India</option>
+          <option value="USA">🇺🇸 USA</option>
+          <option value="Jamaica">🇯🇲 Jamaica</option>
+          <option value="Kenya">🇰🇪 Kenya</option>
+          <option value="Ethiopia">🇪🇹 Ethiopia</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="UK">🇬🇧 United Kingdom</option>
+          <option value="China">🇨🇳 China</option>
+          <option value="Japan">🇯🇵 Japan</option>
+          <option value="South Korea">🇰🇷 South Korea</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Italy">🇮🇹 Italy</option>
+          <option value="Spain">🇪🇸 Spain</option>
+          <option value="Norway">🇳🇴 Norway</option>
+          <option value="Sweden">🇸🇪 Sweden</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="South Africa">🇿🇦 South Africa</option>
+          <option value="Nigeria">🇳🇬 Nigeria</option>
+          <option value="New Zealand">🇳🇿 New Zealand</option>
+          <option value="Pakistan">🇵🇰 Pakistan</option>
+          <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
+        </select>
+      </div>
+      <button class="primary" onclick="chooseCountry()">Next: Choose Level</button>
+      <button class="restart" onclick="goBack('countryStep', 'genderStep')">← Back</button>
+    </section>
+
+    <section class="card hidden" id="levelStep">
+      <p class="brand">STEP 3 OF 4</p>
+      <h2>Which level record do you want?</h2>
+      <div class="choices">
+        <button class="choice" onclick="chooseLevel('world')">🌍<br><b>World Record</b><small>Global All-Time Best</small></button>
+        <button class="choice" onclick="chooseLevel('national')">🏅<br><b>National Record</b><small id="natSubLabel">Country Record</small></button>
+        <button class="choice" onclick="chooseLevel('state')">🏛️<br><b>State Level</b><small>TN State / Regional</small></button>
+        <button class="choice" onclick="chooseLevel('school')">🏫<br><b>School Level</b><small>Student Benchmark</small></button>
+      </div>
+      <button class="restart" onclick="goBack('levelStep', 'countryStep')">← Back</button>
+    </section>
+
+    <section class="card hidden" id="eventStep">
+      <p class="brand">STEP 4 OF 4</p>
+      <h2>Select your Sport / Event</h2>
+      <div class="field">
+        <label for="event">All Sports Directory</label>
+        <select id="event">
+          <option value="">-- Choose Any Sport or Event --</option>
+          <optgroup label="🏃 Track & Running">
+            <option>100m Sprint</option>
+            <option>200m Sprint</option>
+            <option>400m Sprint</option>
+            <option>800m Run</option>
+            <option>1500m Run</option>
+            <option>3000m Run</option>
+            <option>5000m Run</option>
+            <option>10000m Run</option>
+            <option>Marathon (42.2 km)</option>
+            <option>Sprint Hurdles (110m/100m)</option>
+            <option>400m Hurdles</option>
+            <option>4×100m Relay</option>
+            <option>4×400m Relay</option>
+          </optgroup>
+          <optgroup label="🦘 Jumps">
+            <option>Long Jump</option>
+            <option>Triple Jump</option>
+            <option>High Jump</option>
+            <option>Pole Vault</option>
+          </optgroup>
+          <optgroup label="☄️ Throws">
+            <option>Shot Put</option>
+            <option>Discus Throw</option>
+            <option>Javelin Throw</option>
+            <option>Hammer Throw</option>
+          </optgroup>
+          <optgroup label="🏊 Swimming (50m Pool)">
+            <option>50m Freestyle Swimming</option>
+            <option>100m Freestyle Swimming</option>
+            <option>200m Freestyle Swimming</option>
+            <option>100m Backstroke Swimming</option>
+            <option>100m Breaststroke Swimming</option>
+            <option>100m Butterfly Swimming</option>
+          </optgroup>
+          <optgroup label="🏏 Ball & Team Sports">
+            <option>Cricket (Fastest Bowling)</option>
+            <option>Football (Sprint Speed)</option>
+            <option>Kabaddi (Match & Raid Standard)</option>
+            <option>Basketball (Vertical Leap)</option>
+            <option>Volleyball (Spike Speed)</option>
+            <option>Field Hockey (Drag Flick Speed)</option>
+          </optgroup>
+          <optgroup label="🏸 Racquet Sports">
+            <option>Badminton (Fastest Smash)</option>
+            <option>Tennis (Fastest Serve)</option>
+            <option>Table Tennis (Smash Speed)</option>
+          </optgroup>
+          <optgroup label="🥊 Combat, Strength & Target">
+            <option>Weightlifting (Clean & Jerk)</option>
+            <option>Boxing (Punch Speed)</option>
+            <option>Wrestling (Freestyle Match)</option>
+            <option>Judo & Taekwondo (Kick Speed)</option>
+            <option>Archery (70m Recurve Score)</option>
+            <option>Shooting (10m Air Rifle)</option>
+          </optgroup>
+          <optgroup label="🚴 Cycling, Water & Mind Sports">
+            <option>Track Cycling (200m Sprint)</option>
+            <option>Rowing (2000m Single Sculls)</option>
+            <option>Gymnastics (Vault / Floor)</option>
+            <option>Chess (Peak FIDE Rating)</option>
+          </optgroup>
+        </select>
+      </div>
+      <button class="primary" onclick="showRecord()">Show Records & Benchmarks</button>
+      <button class="restart" onclick="goBack('eventStep', 'levelStep')">← Back</button>
+    </section>
+
+    <section class="card hidden" id="resultStep">
+      <p class="brand" id="resultBadge">RECORD DETAILS</p>
+      <div id="recordOutput"></div>
+      <div class="field">
+        <label for="current">Your current performance</label>
+        <input id="current" type="text" placeholder="Example: 12.5s, 5.8m, 125 km/h, or 1400 rating">
+      </div>
+      <button class="primary" onclick="showTraining()">What should I do next?</button>
+      <div id="trainingOutput"></div>
+      <button class="restart" onclick="goBack('resultStep', 'eventStep')">← Choose another sport</button>
+      <button class="restart" onclick="restart()">Start again from Step 1</button>
+    </section>
+
+    <footer>SportRecord AI (2026) · Training guidance is educational; practise with a qualified coach.</footer>
+  </main>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
